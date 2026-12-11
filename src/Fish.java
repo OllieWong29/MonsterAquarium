@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -13,7 +15,8 @@ public class Fish {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
-
+    public Rectangle hitbox;
+    public boolean isCrashing;
 
     // METHOD DEFINITION SECTION
 
@@ -26,11 +29,12 @@ public class Fish {
     public Fish(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =1;
-        dy =0;
+        dx =10;
+        dy =10;
         width = 60;
         height = 60;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
 
@@ -38,12 +42,25 @@ public class Fish {
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
-
+        bounce();
+        hitbox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
     }
     //fish will bounce
     public void bounce(){
 
-
+        if(xpos>940) {
+            dx = -dx;
+        }
+        if(xpos<0){
+            dx=-dx;
+        }
+        if(ypos>640){
+            dy = -dy;
+        }
+        if(ypos<0) {
+            dy = -dy;
+        }
     }
 }
 

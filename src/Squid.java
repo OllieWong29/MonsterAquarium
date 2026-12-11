@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -12,7 +14,10 @@ public class Squid {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;
+    public Rectangle hitbox;
+
+    //a boolean to denote if the hero is alive or dead.
 
 
     // METHOD DEFINITION SECTION
@@ -27,25 +32,42 @@ public class Squid {
         xpos = pXpos;
         ypos = pYpos;
         dx =1;
-        dy =0;
+        dy =10;
         width = 60;
         height = 60;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     }
     //squid will wrap
-    public void wrap(){
+    public void wrap() {
+
+        if (ypos > 700) {
+            ypos = 0;
+        }
+
+        if (xpos > 1000) {
+            xpos = 0;
+        }
+        if (ypos < 0) {
+            ypos = 700;
+        }
+        if (xpos < 0) {
+            xpos = 700;
+        }
 
 
-    }
-}
+    }//end of wrap
+}//end of file
 
 
 

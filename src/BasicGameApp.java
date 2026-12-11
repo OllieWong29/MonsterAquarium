@@ -56,6 +56,16 @@ public class BasicGameApp implements Runnable {
 	private Monster monster1;
 	private Squid squid1;
 	private Fish fish1;
+	private Fish fish2;
+	private Fish fish3;
+	private Fish fish4;
+	private Fish fish5;
+	private Fish fish6;
+	private Fish fish7;
+	private Fish fish8;
+
+
+
 
 
    // Main method definition
@@ -92,7 +102,13 @@ public class BasicGameApp implements Runnable {
 		monster1 = new Monster(randomNumber1,randomNumber2);
 		squid1 = new Squid(randomNumber3,randomNumber4);
 		fish1 = new Fish(randomNumber5,randomNumber6);
-
+		fish2 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish3 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish4 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish5 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish6 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish7 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
+		fish8 = new Fish((int)(Math.random() * 1000) +1, (int)(Math.random() * 700) +1);
 	}// BasicGameApp()
 
    
@@ -115,14 +131,93 @@ public class BasicGameApp implements Runnable {
 	}
 
 
-	public void moveThings()
-	{
+	public void moveThings() {
       //calls the move( ) code in the objects
+		eating1();
+		eating2();
+		eating3();
+		eating4();
+		eating5();
+		eating6();
+		eating7();
+		eating8();
 		monster1.move();
 		squid1.move();
 		fish1.move();
+		fish2.move();
+		fish3.move();
+		fish4.move();
+		fish5.move();
+		fish6.move();
+		fish7.move();
+		fish8.move();
 
-	}
+
+	}//end of movethings
+
+	public void eating1(){
+		if(monster1.hitbox.intersects(fish1.hitbox) && fish1.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish1.isCrashing);
+			fish1.xpos = 1000000000;
+		}//end of if
+	}//end of eating1
+
+	public void eating2(){
+		if(monster1.hitbox.intersects(fish2.hitbox) && fish2.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish2.isCrashing);
+			fish2.xpos = 1000000000;
+		}//end of if
+	}//end of eating2
+
+	public void eating3(){
+		if(monster1.hitbox.intersects(fish3.hitbox) && fish3.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish3.isCrashing);
+			fish3.xpos = 1000000000;
+		}//end of if
+	}//end of eating3
+
+	public void eating4(){
+		if(monster1.hitbox.intersects(fish4.hitbox) && fish4.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish4.isCrashing);
+			fish4.xpos = 1000000000;
+		}//end of if
+	}//end of eating4
+
+	public void eating5(){
+		if(monster1.hitbox.intersects(fish5.hitbox) && fish5.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish5.isCrashing);
+			fish5.xpos = 1000000000;
+		}//end of if
+	}//end of eating5
+
+	public void eating6(){
+		if(monster1.hitbox.intersects(fish6.hitbox) && fish6.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish6.isCrashing);
+			fish6.xpos = 1000000000;
+		}//end of if
+	}//end of eating6
+
+	public void eating7(){
+		if(monster1.hitbox.intersects(fish7.hitbox) && fish7.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish7.isCrashing);
+			fish7.xpos = 1000000000;
+		}//end of if
+	}//end of eating7
+
+	public void eating8(){
+		if(monster1.hitbox.intersects(fish8.hitbox) && fish8.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(fish8.isCrashing);
+			fish8.xpos = 1000000000;
+		}//end of if
+	}//end of eating8
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
@@ -174,6 +269,13 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(background1, 0, 0, WIDTH, HEIGHT, null);
 		g.drawImage(monsterPic, monster1.xpos, monster1.ypos, monster1.width, monster1.height, null);
 		g.drawImage(fishPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);
+		g.drawImage(fishPic, fish2.xpos, fish2.ypos, fish2.width, fish2.height, null);
+		g.drawImage(fishPic, fish3.xpos, fish3.ypos, fish3.width, fish3.height, null);
+		g.drawImage(fishPic, fish4.xpos, fish4.ypos, fish4.width, fish4.height, null);
+		g.drawImage(fishPic, fish5.xpos, fish5.ypos, fish5.width, fish5.height, null);
+		g.drawImage(fishPic, fish6.xpos, fish6.ypos, fish6.width, fish6.height, null);
+		g.drawImage(fishPic, fish7.xpos, fish7.ypos, fish7.width, fish7.height, null);
+		g.drawImage(fishPic, fish8.xpos, fish8.ypos, fish8.width, fish8.height, null);
 		g.drawImage(squidPic, squid1.xpos, squid1.ypos, squid1.width, squid1.height, null);
 		g.dispose();
 
