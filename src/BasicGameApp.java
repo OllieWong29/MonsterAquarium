@@ -86,14 +86,14 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up
+		//i made variables for Math.random integers but also put Math.random integers into the parameters directly
 		randomNumber1 = (int)(Math.random() * 1000) +1;
 		randomNumber2 = (int)(Math.random() * 700) +1;
 		randomNumber3 = (int)(Math.random() * 1000) +1;
 		randomNumber4 = (int)(Math.random() * 700) +1;
 		randomNumber5 = (int)(Math.random() * 1000) +1;
 		randomNumber6 = (int)(Math.random() * 700) +1;
-		System.out.println(randomNumber1);
-		System.out.println("2: "+ randomNumber2);
+		//sets the image for the monster, fishes, squid, and background
 		monsterPic = Toolkit.getDefaultToolkit().getImage("monster.png"); //load the picture
 		fishPic = Toolkit.getDefaultToolkit().getImage("fish.png");
 		squidPic = Toolkit.getDefaultToolkit().getImage("squid.png");
@@ -130,9 +130,10 @@ public class BasicGameApp implements Runnable {
 		}
 	}
 
-
+//this is where all the methods are called
 	public void moveThings() {
       //calls the move( ) code in the objects
+		inking();
 		eating1();
 		eating2();
 		eating3();
@@ -155,6 +156,20 @@ public class BasicGameApp implements Runnable {
 
 	}//end of movethings
 
+
+	//when the squid intersects with the monster, the squid beats the monster (teleporting him far away)
+	//when the squid and fishes win, the background changes
+	public void inking(){
+		if(squid1.hitbox.intersects(monster1.hitbox) && monster1.isCrashing == false){
+			System.out.println("ink");
+			System.out.println(monster1.isCrashing);
+			monster1.ypos = 10000000;
+			background1 = Toolkit.getDefaultToolkit().getImage("background2.jpg");
+		}//end of if
+	}//end of eating1
+
+
+	//eating1-eating8 is when the monster intersects with the fish, he "eats" them by teleporting them far awaay
 	public void eating1(){
 		if(monster1.hitbox.intersects(fish1.hitbox) && fish1.isCrashing == false){
 			System.out.println("crash");
@@ -265,7 +280,7 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
-      //draw the image of the astronaut
+      //draw the image of the monster, squid, background, and 8 fish
 		g.drawImage(background1, 0, 0, WIDTH, HEIGHT, null);
 		g.drawImage(monsterPic, monster1.xpos, monster1.ypos, monster1.width, monster1.height, null);
 		g.drawImage(fishPic, fish1.xpos, fish1.ypos, fish1.width, fish1.height, null);

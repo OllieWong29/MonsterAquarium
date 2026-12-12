@@ -16,6 +16,7 @@ public class Monster {
     public int height;
     public boolean isAlive;
     public Rectangle hitbox;
+    public boolean isCrashing;
 
     //a boolean to denote if the hero is alive or dead.
 
@@ -36,6 +37,8 @@ public class Monster {
         width = 60;
         height = 60;
         isAlive = true;
+        isCrashing = false;
+        //gives the monster a fitting hitbox, same for squid and fish
         hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
@@ -47,8 +50,8 @@ public class Monster {
         bounce();
         hitbox = new Rectangle(xpos, ypos, width, height);
     }
-    //monster will grow after it is bounced
-    //everytime monster is bounced, background will change
+    //monster will bounce off of walls/when the xpos or ypos = the limit, it will reverse dx/dy
+    //monster will "eat" fish by tping them 1000000 away after colliding
 
         public void bounce(){
 
